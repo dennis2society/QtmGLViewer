@@ -32,6 +32,7 @@ private:
   void rebuildStrip();
 
   qtm::MeshBuffer strip_;
+  qtm::MeshBuffer rim_;
   qtm::MeshBuffer edges_;
   float radius_ = 0.8f;
   int triangleCount_ = 0;

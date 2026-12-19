@@ -35,6 +35,7 @@ void MobiusViewer::initializeScene() { dirty_ = true; }
 
 void MobiusViewer::cleanupScene() {
   strip_.destroy();
+  rim_.destroy();
   edges_.destroy();
   dirty_ = true;
 }
@@ -46,7 +47,8 @@ void MobiusViewer::rebuildStrip() {
   tilt.rotate(35.0f, 0.0f, 1.0f, 0.0f);
   qtm::MeshData mesh;
   const float halfWidth = 0.3125f * radius_;
-  mesh.append(qtm::primitives::mobiusStrip(radius_, -halfWidth, halfWidth, 400),
+  const float innerWidth = halfWidth - 0.04f * radius_;
+  mesh.append(qtm::primitives::mobiusStrip(radius_, -innerWidth, innerWidth, 400),
               tilt);
   vertexCount_ = int(mesh.positions.size());
   triangleCount_ = int(mesh.indices.size() / 3);
@@ -57,6 +59,16 @@ void MobiusViewer::rebuildStrip() {
   mesh.colors.clear();
   mesh.indices = qtm::primitives::triangleEdges(mesh.indices);
   edges_.upload(mesh, GL_LINES);
+
+  qtm::MeshData rim;
+  rim.append(qtm::primitives::mobiusStrip(radius_, -halfWidth, -innerWidth, 400),
+             tilt);
+  rim.append(qtm::primitives::mobiusStrip(radius_, innerWidth, halfWidth, 400),
+             tilt);
+  vertexCount_ += int(rim.positions.size());
+  triangleCount_ += int(rim.indices.size() / 3);
+  rim.colors.clear();
+  rim_.upload(rim, GL_TRIANGLES);
   dirty_ = false;
 }
 
@@ -72,6 +84,7 @@ void MobiusViewer::draw(const qtm::RenderContext& context) {
   gl->glDisable(GL_POLYGON_OFFSET_FILL);
   if (wireframeDrawn_)
     context.drawLines(edges_, QColor(230, 230, 30));
+  context.drawLines(rim_, Qt::black);
 
   drawText(10, 45,
            tr("Moebius strip: radius %1, %2 vertices, %3 triangles")
