@@ -1,0 +1,4 @@
+Checks: '-*,misc-unused-alias-decls,misc-unused-using-decls'
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*[/\\](include|src|test)[/\\].*'
+FormatStyle: file
