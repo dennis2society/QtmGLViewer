@@ -1,5 +1,7 @@
 # QtmGLViewer
 
+![QtmGLViewer screenshot](QtmGLVIewer_screenshot.jpg)
+
 QtmGLViewer is a small static library with a `QOpenGLWidget` based 3D viewer. It
 replaces libQGLViewer in [QTetraMesher](https://github.com/dennis2society/qtetramesher). 
 It uses only the OpenGL 3.3 core profile
